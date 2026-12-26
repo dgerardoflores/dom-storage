@@ -9,10 +9,12 @@ async function output(path, text) {
     if (await readFile(file, 'utf8') !== text) throw new Error('Rebuild required: ' + path);
   } else await writeFile(file, text);
 }
-for (const name of ['native', 'web-storage', 'browser']) {
+for (const name of ['storage-facade', 'shadow', 'browser', 'web-storage']) {
   const source = await readFile(new URL(name + '.mjs', root), 'utf8');
   const result = await transform(source, { loader: 'js', format: 'cjs', target: 'es2020', legalComments: 'none' });
-  await output('cjs/' + name + '.cjs', result.code.replace(/require\("\.\/(native|web-storage)\.mjs"\)/g, 'require("./$1.cjs")'));
-  const types = await readFile(new URL(name + '.d.mts', root), 'utf8');
-  await output(name + '.d.cts', types.replaceAll('.mjs', '.cjs'));
+  await output('cjs/' + name + '.cjs', result.code.replace(/require\("\.\/(storage-facade|shadow)\.mjs"\)/g, 'require("./$1.cjs")'));
+  if (name !== 'storage-facade') {
+    const types = await readFile(new URL(name + '.d.mts', root), 'utf8');
+    await output(name + '.d.cts', types.replaceAll('.mjs', '.cjs'));
+  }
 }

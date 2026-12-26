@@ -1,9 +1,7 @@
-export { getNativeBrowserStorage } from './native.cjs';
-export { createMemoryWebStorage } from './web-storage.cjs';
-export declare function getBrowserStorage(kind?: 'localStorage' | 'sessionStorage'): Storage;
+export { createShadowStorage, disposeShadowStorage, getBrowserStorage } from './shadow.cjs';
 declare const BrowserStorage: {
   (kind?: 'localStorage' | 'sessionStorage' | null): Storage;
   new (kind?: 'localStorage' | 'sessionStorage' | null): Storage;
-  create: typeof getBrowserStorage;
+  create: (kind?: 'localStorage' | 'sessionStorage' | null) => Storage;
 };
 export default BrowserStorage;

@@ -17,19 +17,16 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var stdin_exports = {};
 __export(stdin_exports, {
-  createMemoryWebStorage: () => import_web_storage.createMemoryWebStorage,
+  createShadowStorage: () => import_shadow2.createShadowStorage,
   default: () => stdin_default,
-  getBrowserStorage: () => getBrowserStorage,
-  getNativeBrowserStorage: () => import_native.getNativeBrowserStorage
+  disposeShadowStorage: () => import_shadow2.disposeShadowStorage,
+  getBrowserStorage: () => import_shadow2.getBrowserStorage
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_native = require("./native.cjs");
-var import_web_storage = require("./web-storage.cjs");
-function getBrowserStorage(kind = "localStorage") {
-  return (0, import_native.getNativeBrowserStorage)(kind);
-}
+var import_shadow = require("./shadow.cjs");
+var import_shadow2 = require("./shadow.cjs");
 function BrowserStorage(kind = "localStorage") {
-  return kind === null ? (0, import_web_storage.createMemoryWebStorage)() : getBrowserStorage(kind);
+  return kind === null ? (0, import_shadow.createShadowStorage)() : (0, import_shadow.getBrowserStorage)(kind);
 }
 BrowserStorage.create = BrowserStorage;
 var stdin_default = BrowserStorage;

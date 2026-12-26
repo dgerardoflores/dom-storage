@@ -1,29 +1,25 @@
 {
   "name": "@gerardofloresdev/dom-storage",
   "version": "3.0.0",
-  "description": "Web Storage access and compatible in-memory storage for browsers, with file-backed storage for Node.js.",
+  "description": "Temporary Web Storage-compatible API backed by a closed Shadow DOM. Data lasts only for the current document.",
   "author": "Gerardo Flores (https://github.com/dgerardoflores)",
   "license": "(MIT OR Apache-2.0)",
   "type": "commonjs",
-  "main": "./lib/index.js",
-  "types": "./index.d.ts",
+  "main": "./cjs/browser.cjs",
+  "types": "./browser.d.mts",
   "engines": {
     "node": ">=22.14.0"
   },
   "exports": {
     ".": {
-      "browser": {
-        "import": {
-          "types": "./browser.d.mts",
-          "default": "./browser.mjs"
-        },
-        "require": {
-          "types": "./browser.d.cts",
-          "default": "./cjs/browser.cjs"
-        }
+      "import": {
+        "types": "./browser.d.mts",
+        "default": "./browser.mjs"
       },
-      "types": "./index.d.ts",
-      "default": "./lib/index.js"
+      "require": {
+        "types": "./browser.d.cts",
+        "default": "./cjs/browser.cjs"
+      }
     },
     "./browser": {
       "import": {
@@ -35,14 +31,14 @@
         "default": "./cjs/browser.cjs"
       }
     },
-    "./native": {
+    "./shadow": {
       "import": {
-        "types": "./native.d.mts",
-        "default": "./native.mjs"
+        "types": "./shadow.d.mts",
+        "default": "./shadow.mjs"
       },
       "require": {
-        "types": "./native.d.cts",
-        "default": "./cjs/native.cjs"
+        "types": "./shadow.d.cts",
+        "default": "./cjs/shadow.cjs"
       }
     },
     "./web-storage": {
@@ -57,19 +53,19 @@
     }
   },
   "files": [
-    "lib/",
-    "cjs/",
     "*.mjs",
     "*.d.mts",
     "*.d.cts",
-    "index.d.ts",
+    "cjs/",
     "README.es.md",
+    ".github/dom-storage-logo.png",
     "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build-cjs.mjs",
     "test": "node scripts/build-cjs.mjs --check && node --test tests/*.test.mjs",
-    "test:browser": "node scripts/test-wpt.mjs"
+    "test:browser": "node scripts/test-wpt.mjs",
+    "test:shadow": "node scripts/test-shadow.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
@@ -86,9 +82,9 @@
   "homepage": "https://github.com/dgerardoflores/dom-storage#readme",
   "keywords": [
     "dom-storage",
+    "shadow-dom",
     "web-storage",
-    "localstorage",
-    "sessionstorage",
-    "typescript"
+    "typescript",
+    "temporary-storage"
   ]
 }
