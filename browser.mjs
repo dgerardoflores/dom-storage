@@ -1,9 +1,7 @@
-import { getNativeBrowserStorage } from './native.mjs';
-import { createMemoryWebStorage } from './web-storage.mjs';
-export { getNativeBrowserStorage, createMemoryWebStorage };
-export function getBrowserStorage(kind = 'localStorage') { return getNativeBrowserStorage(kind); }
+import { createShadowStorage, getBrowserStorage } from './shadow.mjs';
+export { createShadowStorage, disposeShadowStorage, getBrowserStorage } from './shadow.mjs';
 function BrowserStorage(kind = 'localStorage') {
-  return kind === null ? createMemoryWebStorage() : getBrowserStorage(kind);
+  return kind === null ? createShadowStorage() : getBrowserStorage(kind);
 }
 BrowserStorage.create = BrowserStorage;
 export default BrowserStorage;

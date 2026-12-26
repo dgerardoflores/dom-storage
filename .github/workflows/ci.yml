@@ -18,3 +18,4 @@ jobs:
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm run test:browser
+      - run: pnpm run test:shadow

@@ -1,1 +1,1 @@
-export declare function createMemoryWebStorage(): Storage;
+export { createShadowStorage, disposeShadowStorage } from './shadow.cjs';

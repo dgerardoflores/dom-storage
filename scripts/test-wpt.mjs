@@ -6,7 +6,8 @@ const directory = new URL('../tests/wpt/webstorage/', import.meta.url);
 const files = (await readdir(directory)).filter(name => name.endsWith('.window.js')).sort();
 const assets = new Map([
   ['/harness.js', new URL('../tests/wpt/resources/testharness.js', import.meta.url)],
-  ['/web-storage.mjs', new URL('../web-storage.mjs', import.meta.url)],
+  ['/shadow.mjs', new URL('../shadow.mjs', import.meta.url)],
+  ['/storage-facade.mjs', new URL('../storage-facade.mjs', import.meta.url)],
   ...files.map(name => ['/wpt/' + name, new URL(name, directory)])
 ]);
 const server = createServer(async (request, response) => {
@@ -17,7 +18,7 @@ const server = createServer(async (request, response) => {
     return;
   }
   if (url.pathname !== '/case' || !files.includes(url.searchParams.get('file')) ||
-      !['native', 'memory'].includes(url.searchParams.get('mode'))) {
+      !['native', 'shadow'].includes(url.searchParams.get('mode'))) {
     response.writeHead(404).end(); return;
   }
   const file = url.searchParams.get('file');
@@ -30,9 +31,9 @@ add_completion_callback((tests, status) => {
   window.result = { status: status.status, tests: tests.map(t => ({ name: t.name, status: t.status, message: t.message })) };
 });
 try {
-  if (${JSON.stringify(mode)} === 'memory') {
-    const { createMemoryWebStorage } = await import('/web-storage.mjs');
-    const local = createMemoryWebStorage(), session = createMemoryWebStorage();
+  if (${JSON.stringify(mode)} === 'shadow') {
+    const { createShadowStorage } = await import('/shadow.mjs');
+    const local = createShadowStorage(), session = createShadowStorage();
     Object.defineProperty(window, 'localStorage', { value: local, configurable: true });
     Object.defineProperty(window, 'sessionStorage', { value: session, configurable: true });
     Object.defineProperty(window, 'Storage', { value: Object.getPrototypeOf(local).constructor, configurable: true });
@@ -56,7 +57,7 @@ try {
     try {
       const page = await browser.newPage();
       let passed = 0;
-      for (const mode of ['native', 'memory']) {
+      for (const mode of ['native', 'shadow']) {
         for (const file of files) {
           await page.goto(origin + '/case?mode=' + mode + '&file=' + file);
           await page.waitForFunction(() => !!window.result, null, { timeout: 15000 });
