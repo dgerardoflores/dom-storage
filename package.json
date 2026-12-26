@@ -1,0 +1,94 @@
+{
+  "name": "@gerardofloresdev/dom-storage",
+  "version": "3.0.0",
+  "description": "Web Storage access and compatible in-memory storage for browsers, with file-backed storage for Node.js.",
+  "author": "Gerardo Flores (https://github.com/dgerardoflores)",
+  "license": "(MIT OR Apache-2.0)",
+  "type": "commonjs",
+  "main": "./lib/index.js",
+  "types": "./index.d.ts",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "exports": {
+    ".": {
+      "browser": {
+        "import": {
+          "types": "./browser.d.mts",
+          "default": "./browser.mjs"
+        },
+        "require": {
+          "types": "./browser.d.cts",
+          "default": "./cjs/browser.cjs"
+        }
+      },
+      "types": "./index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./browser": {
+      "import": {
+        "types": "./browser.d.mts",
+        "default": "./browser.mjs"
+      },
+      "require": {
+        "types": "./browser.d.cts",
+        "default": "./cjs/browser.cjs"
+      }
+    },
+    "./native": {
+      "import": {
+        "types": "./native.d.mts",
+        "default": "./native.mjs"
+      },
+      "require": {
+        "types": "./native.d.cts",
+        "default": "./cjs/native.cjs"
+      }
+    },
+    "./web-storage": {
+      "import": {
+        "types": "./web-storage.d.mts",
+        "default": "./web-storage.mjs"
+      },
+      "require": {
+        "types": "./web-storage.d.cts",
+        "default": "./cjs/web-storage.cjs"
+      }
+    }
+  },
+  "files": [
+    "lib/",
+    "cjs/",
+    "*.mjs",
+    "*.d.mts",
+    "*.d.cts",
+    "index.d.ts",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-cjs.mjs",
+    "test": "node scripts/build-cjs.mjs --check && node --test tests/*.test.mjs",
+    "test:browser": "node scripts/test-wpt.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dgerardoflores/dom-storage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dgerardoflores/dom-storage/issues"
+  },
+  "homepage": "https://github.com/dgerardoflores/dom-storage#readme",
+  "keywords": [
+    "dom-storage",
+    "web-storage",
+    "localstorage",
+    "sessionstorage",
+    "typescript"
+  ]
+}
