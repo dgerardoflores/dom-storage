@@ -7,14 +7,32 @@
     <a href="https://www.npmjs.com/package/@gerardofloresdev/dom-storage"><img src="https://img.shields.io/npm/v/%40gerardofloresdev%2Fdom-storage?style=flat-square" alt="Versión npm"></a>
     <a href="https://www.npmjs.com/package/@gerardofloresdev/dom-storage"><img src="https://img.shields.io/npm/dm/%40gerardofloresdev%2Fdom-storage?style=flat-square" alt="Descargas mensuales npm"></a>
     <a href="https://github.com/dgerardoflores/dom-storage/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/dgerardoflores/dom-storage/ci.yml?branch=main&style=flat-square" alt="Estado de CI"></a>
+    <a href="https://github.com/dgerardoflores/dom-storage"><img src="https://img.shields.io/github/stars/dgerardoflores/dom-storage?style=flat-square" alt="Estrellas GitHub"></a>
     <a href="https://github.com/dgerardoflores/dom-storage/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square" alt="Licencia"></a>
   </p>
+  <p><a href="https://www.npmjs.com/package/@gerardofloresdev/dom-storage">npm</a> · <a href="https://github.com/dgerardoflores/dom-storage">GitHub</a> · <a href="https://github.com/dgerardoflores/dom-storage/blob/main/docs/compatibility.md">Compatibilidad</a></p>
 </div>
 
 ## Instalación
 
+Requiere un navegador con Shadow DOM.
+
+**npm**
+
 ```sh
 npm install @gerardofloresdev/dom-storage
+```
+
+**Yarn**
+
+```sh
+yarn add @gerardofloresdev/dom-storage
+```
+
+**pnpm**
+
+```sh
+pnpm add @gerardofloresdev/dom-storage
 ```
 
 ## Inicio rápido
