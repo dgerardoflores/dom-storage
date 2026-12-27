@@ -1,6 +1,6 @@
 {
   "name": "@gerardofloresdev/dom-storage",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Temporary Web Storage-compatible API backed by a closed Shadow DOM. Data lasts only for the current document.",
   "author": "Gerardo Flores (https://github.com/dgerardoflores)",
   "license": "(MIT OR Apache-2.0)",
@@ -53,6 +53,7 @@
     }
   },
   "files": [
+    "README.md",
     "*.mjs",
     "*.d.mts",
     "*.d.cts",
@@ -65,7 +66,8 @@
     "build": "node scripts/build-cjs.mjs",
     "test": "node scripts/build-cjs.mjs --check && node --test tests/*.test.mjs",
     "test:browser": "node scripts/test-wpt.mjs",
-    "test:shadow": "node scripts/test-shadow.mjs"
+    "test:shadow": "node scripts/test-shadow.mjs",
+    "check:package": "node scripts/check-package.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
