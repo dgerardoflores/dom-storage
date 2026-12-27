@@ -16,6 +16,7 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm run check:package
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm run test:browser
       - run: pnpm run test:shadow
