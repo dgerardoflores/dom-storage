@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 const directory = mkdtempSync(join(tmpdir(), 'dom-storage-pack-'));
 try {
-  execFileSync('pnpm', ['pack', '--pack-destination', directory], { stdio: 'pipe' });
+  execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', directory], { stdio: 'pipe' });
   const archives = readdirSync(directory).filter(name => name.endsWith('.tgz'));
   assert.equal(archives.length, 1, 'Expected one package archive');
   const archive = join(directory, archives[0]);

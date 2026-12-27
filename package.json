@@ -1,6 +1,6 @@
 {
   "name": "@gerardofloresdev/dom-storage",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Temporary Web Storage-compatible API backed by a closed Shadow DOM. Data lasts only for the current document.",
   "author": "Gerardo Flores (https://github.com/dgerardoflores)",
   "license": "(MIT OR Apache-2.0)",
