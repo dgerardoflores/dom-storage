@@ -36,6 +36,25 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-          registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: pnpm publish --access public --provenance --ignore-scripts
+      - run: npm install --global npm@11.16.0
+      - run: npm publish --access public --provenance --ignore-scripts
+      - name: Verify README in npm registry
+        run: |
+          for attempt in $(seq 1 30); do
+            if npm view "@gerardofloresdev/dom-storage@$(node -p "require('./package.json').version")" readme --json | node -e '
+              let input = "";
+              process.stdin.on("data", chunk => input += chunk);
+              process.stdin.on("end", () => {
+                try {
+                  const readme = JSON.parse(input);
+                  process.exit(typeof readme === "string" && readme.includes("DOM Storage") ? 0 : 1);
+                } catch { process.exit(1); }
+              });'; then
+              echo "README available in npm registry"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Package may be published, but README metadata was not confirmed." >&2
+          exit 1
